@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+<span>
+    Welcome {{user.name}}. Connect with people
+</span>
+<hr class="my-4">
+
+<form id="find-people-form">
+    <div class="mb-3">
+        <label for="exampleInputEmail1" class="form-label">Find people</label>
+        <input type="text" class="form-control" id="people-search-identifier" aria-describedby="emailHelp">
+        <div id="emailHelp" class="form-text">Search by name/email</div>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+<div class="container text-center" id="people-results">
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    const findPeopleUrl = "{% url 'social_media_app:find_people' %}";
+    const connectionActionUrl = "{% url 'social_media_app:connection_action' %}";
+</script>
+<script src="{% static 'js/find-people.js' %}"></script>
+<script src="{% static 'js/connection-actions.js' %}"></script>
+{% endblock %}
